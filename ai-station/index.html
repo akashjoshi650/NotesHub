@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineer Station</title>
+<meta name="claude:search" content="A personal roadmap app for moving from a full-stack SDE1 to an SDE2-level AI engineer. It lays out twelve stations on a metro-style line, from LLM fundamentals through RAG, agents, MCP, evals, fine-tuning and production on AWS, with checkable topics, Udemy course picks, portfolio projects, a week-by-week plan and an interview question bank. Bold condensed type on white with a vermilion line; works offline as a PWA.">
+<meta name="theme-color" content="#ff4a1c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ece8);--mute:light-dark(#5b5b5b,#b3a8a2);--line:light-dark(#e6e6e6,#2e2420);--red:light-dark(#ff4a1c,#ff6a43);--card:light-dark(#f6f6f4,#1c1512);--ok:light-dark(#111,#f3ece8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:14px}
+a{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 24px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;padding-block:10px}
+nav.top b{font-family:"Sofia Sans Condensed",sans-serif;font-size:22px;margin-right:10px;flex:none}
+nav.top a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:14px}
+nav.top a:hover{background:var(--card)}
+@media(max-width:900px){nav.top{position:static}}
+</style>
+<nav class="top"><div class="wrap scroll">
+  <b>AI Station</b>
+  <a href="#line">The line</a><a href="#stations">Stations</a><a href="#courses">Udemy plan</a><a href="#projects">Projects</a><a href="#weeks">Weeks</a><a href="#interview">Interview bank</a><a href="#skip">Skip list</a>
+</div></nav>
+
+<style>
+.hero{padding:40px 0 48px;border:0}
+.hero h1{font-size:clamp(44px,8vw,96px);max-width:12ch}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:18px;max-width:60ch;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin:22px 0 30px}
+.stats div{font-size:14px;color:var(--mute)}
+.stats strong{display:block;font:800 clamp(40px,6vw,64px)/1 "Sofia Sans Condensed",sans-serif;color:var(--ink)}
+.stats .r strong{color:var(--red)}
+.metro{position:relative;display:grid;grid-template-columns:repeat(12,minmax(64px,1fr));padding:28px 0 8px;overflow-x:auto}
+.metro::before{content:"";position:absolute;left:30px;right:30px;top:46px;height:10px;border-radius:5px;background:var(--line)}
+.metro .fill{position:absolute;left:30px;top:46px;height:10px;border-radius:5px;background:var(--red);width:0;transition:width .4s}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);gap:10px;padding:0 4px}
+.st i{width:38px;height:38px;border-radius:50%;border:5px solid var(--red);background:var(--bg);display:grid;place-items:center;font:800 15px "Sofia Sans Condensed",sans-serif;font-style:normal;z-index:1}
+.st.done i{background:var(--red);color:#fff}
+.st.part i{background:linear-gradient(var(--red) 0 0) bottom/100% var(--p,0%) no-repeat,var(--bg)}
+.st span{font-size:13px;font-weight:600;line-height:1.2}
+.st small{font-size:12px;color:var(--mute)}
+</style>
+<header class="hero"><div class="wrap" id="line">
+  <h1>SDE1 to <span>AI engineer</span>, station by station</h1>
+  <p>Twelve stations between where you are (React, Next.js, FastAPI, Node, Docker, Redis, system design) and walking into an AI engineering interview at SDE2 level. Tick topics as you go; your progress stays on this device.</p>
+  <div class="stats">
+    <div class="r"><strong id="pct">0%</strong>interview-ready</div>
+    <div><strong id="cnt">0</strong>topics done</div>
+    <div><strong>~24</strong>weeks at 10–12 hrs</div>
+    <div><strong>3</strong>proof projects</div>
+  </div>
+  <div class="metro" id="metro"><div class="fill" id="fill"></div></div>
+</div></header>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.box{background:var(--card);border-radius:14px;padding:22px}
+.box h3{font-size:26px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border-radius:999px;border:1.5px solid var(--ink);font-size:14px;font-weight:600}
+.chip.g{border-color:var(--red);color:var(--red)}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}
+.bar div{grid-column:1/-1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar div b{display:block;height:100%;background:var(--red)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.src{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<section><div class="wrap">
+  <h2>You don't need more frameworks. You need proof.</h2>
+  <p class="lead">Your backend, frontend and infra skills are exactly the "software engineer" half of an AI engineer. The gap is the AI layer on top, and evidence that you've shipped it. SDE2 interviewers look for ownership: you made the trade-off, measured it, and can defend it.</p>
+  <div class="two">
+    <div class="box"><h3>Already in the bag</h3><div class="chips">
+      <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">Node</span><span class="chip">Docker</span><span class="chip">Redis</span><span class="chip">System design (in progress)</span><span class="chip">AWS (starting)</span><span class="chip">Python</span><span class="chip">Ed Donner Core Track, Week 2</span>
+    </div></div>
+    <div class="box"><h3>The real gaps</h3><div class="chips">
+      <span class="chip g">RAG beyond the demo</span><span class="chip g">LangGraph agents</span><span class="chip g">MCP</span><span class="chip g">Evals</span><span class="chip g">LLMOps on AWS</span><span class="chip g">AI system design</span><span class="chip g">Shipped AI projects</span>
+    </div></div>
+    <div class="box"><h3>What job posts ask for</h3>
+      <div class="bars">
+        <div class="bar">Agents / agentic<em>71%</em><div><b style="width:71%"></b></div></div>
+        <div class="bar">Python<em>71%</em><div><b style="width:71%"></b></div></div>
+        <div class="bar">LLMs<em>66%</em><div><b style="width:66%"></b></div></div>
+        <div class="bar">Evals<em>61%</em><div><b style="width:61%"></b></div></div>
+        <div class="bar">RAG<em>36%</em><div><b style="width:36%"></b></div></div>
+        <div class="bar">PyTorch / TensorFlow<em>10–16%</em><div><b style="width:13%"></b></div></div>
+      </div>
+      <p class="src">Python and LLMs: 3,449 AI Engineer posts, May 2026 (<a href="https://dev.to/gnana_6392e836fd500a957dc/ai-engineer-skills-companies-want-in-2026-3449-posting-analysis-5f9l">InterviewStack</a>). Agents, evals, PyTorch: 31-post sample (<a href="https://heavybit.com/library/article/so-you-want-to-be-an-ai-engineer">Heavybit</a>). RAG: 889 posts (<a href="https://alexeyondata.substack.com/p/what-1000-job-descriptions-reveal">Alexey Grigorev</a>). Different samples, so read as direction, not exact rank.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+details.stn{border-top:1px solid var(--line)}
+details.stn:last-child{border-bottom:1px solid var(--line)}
+details.stn summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 0}
+details.stn summary::-webkit-details-marker{display:none}
+.num{width:46px;height:46px;border-radius:50%;border:5px solid var(--red);display:grid;place-items:center;font:800 18px "Sofia Sans Condensed",sans-serif}
+.stn.done .num{background:var(--red);color:#fff}
+summary h3{font-size:clamp(24px,3.4vw,34px)}
+summary p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.prog{font-weight:700;font-size:15px;white-space:nowrap}
+.body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;padding:0 0 28px 66px}
+@media(max-width:600px){.body{padding-left:0}}
+.body h4{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
+.why{background:var(--card);border-radius:12px;padding:14px 16px;font-size:15px;margin:0 0 16px}
+ul.tp{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+ul.tp label{display:flex;gap:12px;align-items:flex-start;padding:8px 6px;border-radius:8px;cursor:pointer;min-height:44px}
+ul.tp label:hover{background:var(--card)}
+ul.tp input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+ul.tp input:checked+span{color:var(--mute);text-decoration:line-through}
+.course{display:block;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:var(--ink)}
+.course:hover{border-color:var(--red)}
+.course b{display:block;font-size:15px}
+.course small{display:block;color:var(--mute);font-size:13px}
+.course em{display:block;font-style:normal;font-size:14px;margin-top:4px}
+.course.mine{border-color:var(--red)}
+.ready{font-size:15px;margin:14px 0 0;padding-left:18px}
+.ready li{margin-bottom:6px}
+</style>
+<section id="stations"><div class="wrap">
+  <h2>The twelve stations</h2>
+  <p class="lead">Each station lists what to know, the Udemy course and sections that cover it, and the "you're ready when" test. Tick a topic only when you could explain it to an interviewer and have written code for it.</p>
+  <div class="toolbar">
+    <button class="btn" id="openAll" type="button">Open all</button>
+    <button class="btn" id="closeAll" type="button">Close all</button>
+    <button class="btn" id="hideDone" type="button" aria-pressed="false">Hide done topics</button>
+    <button class="btn" id="reset" type="button">Reset progress</button>
+  </div>
+  <div id="list"></div>
+</div></section>
+
+<style>
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:18px;border-radius:14px;background:var(--card)}
+.step::before{counter-increment:s;content:counter(s);font:800 40px/1 "Sofia Sans Condensed",sans-serif;color:var(--red)}
+.step h3{font-size:24px}
+.step p{margin:6px 0 0;font-size:15px}
+.step .meta{color:var(--mute);font-size:13px}
+.step.opt::before{color:var(--mute)}
+</style>
+<section id="courses"><div class="wrap">
+  <h2>Your Udemy plan: one backbone, three add-ons</h2>
+  <p class="lead">You're already in Ed Donner's Core Track and finding parts basic. Keep it as the backbone: his three tracks build on each other (Core → Agentic → Production), so you stop course-hopping. Add the others only for the depth Donner doesn't give. Ratings were checked on Udemy pages and listings in December 2026; preview before committing time.</p>
+  <div class="steps" id="plan"></div>
+</div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.pj{border:2px solid var(--ink);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pj h3{font-size:30px}
+.pj .tag{color:var(--red);font-weight:700;font-size:14px}
+.pj ul{margin:0;padding-left:18px;font-size:15px}
+.pj .bullet{background:var(--card);border-radius:10px;padding:12px;font-size:14px}
+.pj .bullet b{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:4px}
+</style>
+<section id="projects"><div class="wrap">
+  <h2>Three projects that prove it</h2>
+  <p class="lead">Interviewers will spend most of the deep-dive on your projects. Three well-measured ones beat ten tutorials. Each is deployed, has a README with an architecture diagram, and has numbers you measured yourself.</p>
+  <div class="proj" id="proj"></div>
+</div></section>
+
+<style>
+.wk{display:grid;gap:8px}
+.wr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;font-size:15px}
+.wr .tl{position:relative;height:auto}
+.wr .seg{height:34px;border-radius:8px;background:var(--red);color:#fff;display:flex;align-items:center;padding:0 12px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr .seg.alt{background:var(--ink);color:var(--bg)}
+.wr .seg.soft{background:var(--card);color:var(--ink)}
+.wr p{grid-column:2;margin:2px 0 8px;color:var(--mute);font-size:14px}
+.wr b{font-weight:700}
+@media(max-width:600px){.wr{grid-template-columns:76px minmax(0,1fr)}}
+</style>
+<section id="weeks"><div class="wrap">
+  <h2>Twenty-four weeks, start to applying</h2>
+  <p class="lead">Built for 10–12 hours a week alongside your job. Three LeetCode problems a week runs through all of it. Start applying from week 18; you don't need to finish everything to start interviewing.</p>
+  <div class="wk" id="wk"></div>
+</div></section>
+
+<style>
+.qfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.qfilter .btn{min-height:40px;padding:0 14px;font-size:14px}
+.qs{display:grid;gap:10px}
+details.q{background:var(--card);border-radius:12px;padding:0 16px}
+details.q summary{cursor:pointer;padding:14px 0;font-weight:600;display:flex;gap:12px;align-items:flex-start;min-height:44px}
+details.q summary small{flex:none;color:var(--red);font-size:12px;font-weight:700;margin-top:3px;width:84px}
+details.q div{padding:0 0 16px 96px;font-size:15px}
+@media(max-width:600px){details.q div{padding-left:0}details.q summary small{width:auto}}
+details.q ul{margin:6px 0 0;padding-left:18px}
+</style>
+<section id="interview"><div class="wrap">
+  <h2>Interview bank</h2>
+  <p class="lead">AI engineer loops are usually a SWE loop with retrieval, agents and evals layered on, and the system design round has changed the most. Say your answer out loud first, then open the card to check what a strong answer covers.</p>
+  <div class="qfilter" id="qf"></div>
+  <div class="qs" id="qs"></div>
+</div></section>
+
+<style>
+.skip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.sk{border-left:6px solid var(--red);padding:6px 0 6px 16px}
+.sk b{display:block;font-size:17px}
+.sk p{margin:4px 0 0;color:var(--mute);font-size:15px}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section id="skip"><div class="wrap">
+  <h2>What not to spend time on</h2>
+  <p class="lead">Applied AI engineering rewards shipping. These feel productive but rarely change an interview outcome for this role.</p>
+  <div class="skip" id="sk"></div>
+</div></section>
+<footer><div class="wrap">AI Engineer Station · progress is saved in this browser only. Course details from Udemy listings, Dec 2026.</div></footer>
+
+<script>
+{
+const U = q => "https://www.udemy.com/courses/search/?q=" + encodeURIComponent(q);
+const C = {
+  core:{t:"AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents",by:"Ed Donner · your current course",url:"https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",mine:1},
+  agent:{t:"AI Engineer Agentic Track: The Complete Agent & MCP Course",by:"Ed Donner · OpenAI Agents SDK, CrewAI, LangGraph, AutoGen, MCP",url:U("AI Engineer Agentic Track Ed Donner")},
+  prod:{t:"AI Engineer MLOps Track: Deploy Gen AI & Agentic AI at Scale",by:"Ed Donner · 4.8★, ~18.5 hrs · Bedrock, Lambda, Terraform, SageMaker",url:"https://www.udemy.com/course/generative-and-agentic-ai-in-production/"},
+  lc:{t:"LangChain- Agentic AI Engineering with LangChain & LangGraph",by:"Eden Marco · 4.6★, 51k+ reviews, 19 hrs",url:U("Eden Marco LangChain Agentic AI Engineering")},
+  lg:{t:"LangGraph- Develop LLM powered AI agents with LangGraph",by:"Eden Marco · 4.5★, 3.7k reviews, 7.5 hrs",url:U("Eden Marco LangGraph Develop LLM powered AI agents")},
+  rag:{t:"Advanced Retrieval Augmented Generation",by:"Rémi Connesson · small review count, preview first",url:"https://www.udemy.com/course/advanced-retrieval-augmented-generation/"},
+  eval:{t:"AI Evals: Test LLM Apps, RAG and Agents Like an Engineer",by:"Newer course · check reviews and preview",url:"https://www.udemy.com/course/ai-evals-test-llm-apps-rag-and-agents-like-an-engineer/"},
+  mast:{t:"LLM Mastery: Hands-on Code, Align and Master LLMs",by:"Your NLP course",url:"https://www.udemy.com/course/llm-mastery-hands-on-code-align-and-master-llms/",mine:1},
+  aws:{t:"Ultimate AWS Certified AI Practitioner AIF-C01",by:"Stephane Maarek · 4.8★, 5k+ ratings · optional",url:"https://www.udemy.com/course/aws-ai-practitioner-certified/"},
+  sd:{t:"Software Architecture & Design of Large-Scale Systems",by:"Michael Pogrebinsky · your current course",url:U("Pogrebinsky Software Architecture Design of Large Scale Systems"),mine:1}
+};
+const S = [
+ {n:"Python for AI",s:"Python",sub:"The language of 7 in 10 AI posts",why:"You know FastAPI, so this is a tune-up, not a course. AI code is async, typed and validated everywhere; interviewers notice when it isn't.",
+  t:["async/await, asyncio.gather and concurrency limits (semaphores) for parallel LLM calls","Pydantic v2 models, validators and JSON schema generation","Type hints, dataclasses, Protocols","httpx clients, timeouts, retries with backoff (tenacity)","Generators and async generators for streaming tokens","pytest, fixtures, mocking LLM calls, testing non-deterministic output","uv / virtual envs, .env secrets, project layout"],
+  c:[["core","Setup sections only; rest from your FastAPI notes"]],
+  r:["You can fire 20 LLM calls concurrently with a limit of 5 and handle one failing.","Your LLM wrappers are tested without hitting a real API."]},
+ {n:"LLM fundamentals",s:"Fundamentals",sub:"The theory round",why:"Every loop opens with \"how does this actually work\". You don't need the math derivations; you need clean mental models and the trade-offs they imply.",
+  t:["Tokens and tokenization (why cost and limits are in tokens)","Embeddings and cosine similarity","Transformer and self-attention at an intuition level","Context windows, positional limits, \"lost in the middle\"","Sampling: temperature, top-p, top-k, max tokens","Pretraining → SFT → RLHF / DPO, and what each changes","Why models hallucinate and the levers that reduce it","Picking a model: open vs closed, size, cost per 1M tokens, latency, tokens/sec","Reasoning models vs standard models, and when each is worth the cost"],
+  c:[["core","Weeks 1 and 3 (models, HuggingFace, tokenizers)"],["mast","Theory chapters: attention, alignment, DPO"]],
+  r:["You can explain attention to a backend engineer in two minutes.","You can estimate monthly cost for 10k users × 20 messages on two different models."]},
+ {n:"LLM APIs & context engineering",s:"APIs",sub:"Where you are now",why:"This is the daily work: calling models reliably and controlling exactly what goes into the context window.",
+  t:["OpenAI, Anthropic and Gemini SDKs; message roles","Structured outputs with JSON schema / Pydantic, and recovering from bad JSON","Tool / function calling: the full call → execute → return loop","Streaming responses to the browser (SSE)","Prompt patterns: system prompts, few-shot, decomposition, chain-of-thought","Context engineering: what to include, summarise or drop as conversations grow","Prompt caching and why it cuts cost and latency","Multimodal input: images, PDFs, audio","Local models with Ollama for dev and privacy"],
+  c:[["core","Week 2 (you're on Day 4): Gradio, tools, multimodal"],["core","Week 4: picking models, code generation"]],
+  r:["You've written a tool-calling loop by hand, without a framework.","You can explain why you'd move a fact from the prompt into retrieval or into a tool."]},
+ {n:"RAG, properly",s:"RAG",sub:"The #1 GenAI skill signal",why:"\"Design a RAG system\" and \"the right document exists but the answer is wrong — debug it\" are the most common AI interview questions. Naive RAG is a weekend demo; the job is everything after.",
+  t:["Ingestion pipeline: parsing PDFs/HTML, cleaning, deduplication","Chunking strategies: fixed, recursive, semantic, document-aware; overlap trade-offs","Embedding model choice and dimensions","Vector stores: Chroma, pgvector, Qdrant, Redis vector search; HNSW at a high level","Metadata filtering and access control per user","Hybrid search: BM25 + vectors, Reciprocal Rank Fusion","Reranking with cross-encoders","Query rewriting, multi-query, HyDE","Citations and grounded answers","Agentic / corrective RAG, GraphRAG (know when it's worth it)","Keeping the index fresh when documents change","Long context vs RAG: when to use which","A RAG debugging checklist: retrieval vs generation failure"],
+  c:[["core","Week 5: RAG with LangChain and Chroma"],["rag","Chunking, reranking, query rewriting, Langfuse sections"],["lc","RAG sections, if you want a second angle"]],
+  r:["You've measured retrieval recall@k on your own data before and after adding reranking.","You can whiteboard a support-bot RAG system and name where it breaks."]},
+ {n:"Agents & LangGraph",s:"Agents",sub:"In ~70% of AI posts",why:"Agents are the most-requested skill, and LangGraph is the framework most posts name. Interviewers care more that you know when NOT to use an agent.",
+  t:["Workflow vs agent: decide before picking a framework","ReAct loop: reason → act → observe","LangChain essentials: chat models, prompts, LCEL, retrievers","LangGraph state, nodes, edges, conditional edges, reducers","Checkpointers, threads and memory (short and long term)","Human-in-the-loop interrupts and approvals","Multi-agent patterns: supervisor, handoffs, router","OpenAI Agents SDK basics","CrewAI and AutoGen at awareness level","Guardrails: max steps, tool allow-lists, timeouts, cost caps","Agent failure modes: loops, wrong tool, context blow-up"],
+  c:[["agent","LangGraph and OpenAI Agents SDK weeks in depth; skim CrewAI/AutoGen"],["lg","Whole course, short and focused"],["lc","Alternative if you want LangChain + LangGraph from zero"]],
+  r:["You've built a LangGraph agent with a human approval step and resumable state.","You can argue for a plain workflow over an agent for a given problem."]},
+ {n:"MCP & tools",s:"MCP",sub:"The new integration layer",why:"MCP is how agents connect to tools now. Building one MCP server for your own app is a cheap, strong resume signal.",
+  t:["MCP architecture: host, client, server","Tools, resources and prompts","Build an MCP server in Python (FastMCP)","Transports: stdio vs streamable HTTP","Connect your server to Claude Desktop / Cursor and to your own agent","Auth and security for tools that take actions","A2A protocol at awareness level"],
+  c:[["agent","MCP week"]],
+  r:["Your NextRole.ai data is exposed through an MCP server you wrote.","You can explain the difference between an MCP tool and a plain function-calling tool."]},
+ {n:"Evals & observability",s:"Evals",sub:"Separates demos from systems",why:"Over half of posts mention evals, and it's where most candidates are weakest. \"How do you know a prompt change is safe to ship?\" needs a real answer.",
+  t:["Building a golden eval set from real or synthetic cases","Offline vs online evals","LLM-as-judge: rubrics, pairwise, and its biases","RAG metrics: context precision/recall, faithfulness, answer relevance (RAGAS)","Agent evals: task success, tool-call accuracy, trajectory","DeepEval / pytest-style evals running in CI","Tracing with Langfuse or LangSmith","Regression testing when you change prompts, models or chunking","User feedback loops and A/B tests"],
+  c:[["eval","Whole course"],["rag","Langfuse tracing and gold-dataset lectures"]],
+  r:["A PR that worsens your RAG faithfulness score fails CI.","You can show a trace of one request across retrieval, LLM and tool calls."]},
+ {n:"Fine-tuning",s:"Fine-tune",sub:"Working knowledge, not research",why:"Asked in ~30% of posts. You need to know when it beats prompting or RAG, and to have done one LoRA run end to end.",
+  t:["Prompting vs RAG vs fine-tuning: a decision rule","LoRA and QLoRA: what's trained and why it's cheap","HuggingFace Transformers, datasets, PEFT, TRL","SFT vs DPO / preference tuning","Quantization: 4-bit, GGUF, effect on quality and speed","Evaluating a fine-tuned model against a baseline","Distillation from a large model to a small one"],
+  c:[["core","Weeks 6–7: fine-tuning frontier and open models with QLoRA"],["mast","Alignment and fine-tuning chapters"]],
+  r:["You've fine-tuned a small open model and beaten a prompted baseline on your own eval set (or shown why it didn't)."]},
+ {n:"LLMOps on AWS",s:"Production",sub:"The \"deployed\" in AI deployed engineer",why:"This is where your Docker and Redis background pays off. Production questions are about cost, latency, safety and failure, not just \"it runs\".",
+  t:["Amazon Bedrock: models, Knowledge Bases, Guardrails","Lambda + API Gateway for serverless AI endpoints","Containers on ECS / App Runner","S3, IAM least privilege, Secrets Manager","Terraform basics for repeatable infra","CI/CD with GitHub Actions","Semantic caching with Redis","Rate limits, retries, timeouts, provider fallbacks","Cost tracking per request and per user","Latency: streaming, smaller models, parallel calls","Security: prompt injection, data leakage, PII redaction","Self-hosting with vLLM at awareness level"],
+  c:[["prod","Weeks 1–4 (deepest on AWS)"],["aws","Optional: a certificate after the hands-on work"]],
+  r:["One of your projects runs on AWS with IaC, CI/CD, a cost dashboard and a fallback model.","You can explain three ways to cut an LLM bill in half."]},
+ {n:"Full-stack AI product",s:"Full-stack",sub:"Your unfair advantage",why:"Many AI candidates can't ship a UI. You can. Lean into it: every project gets a real Next.js front end.",
+  t:["Streaming chat UI in Next.js (Vercel AI SDK / useChat)","FastAPI backend with SSE and background jobs","Auth (Clerk or NextAuth) and per-user data","File upload → ingestion pipeline with a job queue","Showing citations, sources and tool activity in the UI","Feedback buttons that flow into your evals","Docker Compose for the whole stack"],
+  c:[["prod","Week 1: Next.js SaaS on Vercel and AWS"]],
+  r:["A stranger can sign up, upload a doc and get cited answers in your app."]},
+ {n:"System design: classic + AI",s:"Design",sub:"The round that decides SDE2",why:"System design is the biggest SDE1 → SDE2 lever and, for AI roles, it now includes RAG, eval and agent architecture on top of classic distributed systems.",
+  t:["Classic: load balancing, caching, queues, sharding, replication, consistency","Back-of-envelope estimates (QPS, storage, tokens)","Design a RAG Q&A over millions of changing documents","Design a ChatGPT-like chat service at scale","Design an agent with bounded, auditable tools","Latency and cost budgets as design constraints","Where evals and monitoring sit in the design","Writing a one-page design doc with trade-offs"],
+  c:[["sd","Your current workbook for the classic half"],["prod","Architecture lectures for the AI half"]],
+  r:["You can run a 45-minute AI design interview with a friend and finish with trade-offs and failure modes."]},
+ {n:"Coding & SDE2 signals",s:"Interview",sub:"Getting through the loop",why:"Most loops still have one algorithms round, plus LLM-flavoured coding and a project deep-dive. SDE2 is judged on ownership and judgment as much as code.",
+  t:["DSA core: hashing, two pointers, sliding window, trees, graphs (BFS/DFS), heaps, intervals, basic DP","~150 LeetCode mediums (your DSA with LeetCode app)","LLM-flavoured coding: tool-call loop, chunker, top-k cosine search, token-bucket rate limiter, LRU cache","A 5-minute deep-dive story for each project: problem, design, trade-offs, numbers","STAR stories: ownership, ambiguity, conflict, failure, mentoring","Resume bullets with measured impact","Mock interviews (peers or paid) before real ones"],
+  c:[["core","Week 8 capstone feeds a project story"]],
+  r:["You can explain each project's hardest decision without notes.","You've done at least three mock interviews."]}
+];
+const P = [
+ {n:"DocuMind",tag:"Production RAG · stations 3, 4, 7, 9, 10",d:["Upload PDFs/docs → ingestion job → hybrid search (BM25 + pgvector) → reranker → cited answers","Golden eval set of 50–100 questions; faithfulness and recall@k run in CI","Langfuse tracing, Redis semantic cache, per-request cost logging","Next.js streaming UI, FastAPI backend, deployed on AWS with Terraform"],b:"Built a RAG system with hybrid retrieval and reranking; raised recall@5 from __% to __% and cut p95 latency to __s, with evals gating every deploy."},
+ {n:"NextRole.ai agent",tag:"Agents + MCP · stations 5, 6",d:["Upgrade your existing NextRole.ai into a LangGraph agent","Parses a resume, searches jobs through an MCP server you write, scores fit","Drafts a cover letter and pauses for human approval before saving","Per-user memory with checkpoints; max-step and cost guardrails"],b:"Turned a job board into a LangGraph agent with MCP tools and human approval; task success __% on a __-case agent eval set."},
+ {n:"Skill extractor fine-tune",tag:"Fine-tuning + evals · stations 7, 8",d:["QLoRA fine-tune a small open model to turn job descriptions into structured skills JSON","Compare against a prompted frontier model on the same eval set","Report accuracy, cost per 1k calls and latency in a table","Plug the winner back into NextRole.ai"],b:"Fine-tuned a __B model with QLoRA that matched a prompted frontier model at __% of the cost on a __-example eval set."}
+];
+const W = [
+ ["Wk 1–3","Core Track Weeks 2–4","",[1,2,3],"Finish Week 2 tools; skim what's basic at 1.5×. Write the tool-calling loop by hand."],
+ ["Wk 4–6","Core Week 5 + Advanced RAG","",[4],"Build DocuMind v1: ingestion, hybrid search, reranking, citations."],
+ ["Wk 7–8","AI Evals course","alt",[7],"Add the golden set, CI evals and Langfuse to DocuMind."],
+ ["Wk 9–10","Core Weeks 6–8","",[8],"One QLoRA run; start the skill-extractor project."],
+ ["Wk 11–15","Agentic Track + LangGraph","",[5,6],"Go deep on LangGraph and MCP; skim CrewAI/AutoGen. Build the NextRole.ai agent."],
+ ["Wk 16–19","MLOps Track","alt",[9,10],"Deploy DocuMind and the agent on AWS with Terraform and CI/CD. Start applying in week 18."],
+ ["Wk 20–22","AI system design + interview bank","soft",[11],"Two design mocks a week; drill the bank below."],
+ ["Wk 23–24","Resume, mocks, applications","soft",[12],"Fill in your measured numbers, three mocks, apply widely."],
+ ["All weeks","3 LeetCode mediums a week","soft",[12],"About 70 problems by week 24, on top of what you've done."]
+];
+const PL = [
+ ["core","Finish the Core Track","Weeks 2–8. Your backbone for fundamentals, APIs, RAG basics and fine-tuning. Skim the parts you find basic; do every exercise that ends in code."],
+ ["agent","Ed Donner's Agentic Track","Picks up where Core stops: OpenAI Agents SDK, LangGraph, MCP. Spend your time on LangGraph and MCP."],
+ ["prod","Ed Donner's MLOps / Production Track","Deploys agents and RAG on AWS with Bedrock, Lambda, Terraform and CI/CD. This is your AWS course too: it's aimed at exactly the \"AI deployed engineer\" path."],
+ ["lg","Eden Marco's LangGraph course","Add-on for LangGraph depth, since it's the framework job posts name most. Short. Take it during the Agentic Track."],
+ ["eval","An evals course","Add-on, because evals are the most under-taught topic. This one is newer: watch the preview, and if it's weak, use the Langfuse/eval lectures in Advanced RAG instead."],
+ ["rag","Advanced RAG","Add-on for reranking, query rewriting and tracing. Few reviews, so preview first; you can take just the sections you need."],
+ ["aws","AWS AI Practitioner (optional)","Only if a recruiter filter wants a certificate. Do it after the MLOps Track, not before. Projects carry more weight."]
+];
+const Q = [
+ ["Fundamentals","Explain attention to a non-ML engineer.",["Each token builds its meaning by weighing every other token","Query/key/value as \"what I'm looking for / what I offer / what I pass on\"","Why it's quadratic in sequence length and what that means for context cost"]],
+ ["Fundamentals","Why do LLMs hallucinate, and how do you reduce it?",["Next-token prediction optimises plausibility, not truth","Grounding with RAG and citations; tell the model it may say \"I don't know\"","Lower temperature, structured outputs, verification steps, evals to measure it"]],
+ ["Fundamentals","Temperature 0 vs 1: when would you use each?",["0 for extraction, classification, code; higher for brainstorming","Temperature 0 still isn't fully deterministic across runs and versions","Mention top-p and that you change one, not both"]],
+ ["Fundamentals","RAG vs fine-tuning vs a longer prompt: how do you choose?",["Knowledge that changes → RAG; behaviour, format or style → fine-tune","Start with prompting, measure, escalate only when evals say so","Cost, latency, data volume and maintenance of each"]],
+ ["RAG","Design a RAG system for customer support.",["Ingestion, chunking, embeddings, hybrid search, reranking, generation with citations","Access control via metadata filters; freshness when docs change","Evals (retrieval and answer separately), fallback to a human, cost and latency budget"]],
+ ["RAG","The right document is in the index but the answer is wrong. Debug it.",["First check: was it retrieved? Log top-k and look","If not: chunking, embedding model, query rewriting, hybrid search, k","If yes: reranking, context order, prompt, model; evaluate retrieval and generation separately"]],
+ ["RAG","How do you choose chunk size and overlap?",["Depends on document structure and question type","Too small loses context, too big dilutes the embedding and wastes tokens","Pick by experiment: measure recall@k on a golden set across sizes"]],
+ ["RAG","When would you add a reranker, and what does it cost?",["Vector search is fast but coarse; cross-encoders score query-doc pairs precisely","Retrieve ~50, rerank to ~5","Adds latency and cost per query; justify with measured recall gains"]],
+ ["RAG","How do you handle exact IDs, codes or names that embeddings miss?",["Hybrid search with BM25 / keyword","Metadata fields and filters for structured attributes","Query routing: send ID-like queries to exact lookup"]],
+ ["Agents","When should you NOT use an agent?",["When the steps are known: a fixed workflow is cheaper, faster, testable","Agents add latency, cost, and non-determinism","Use agents where the path truly depends on intermediate results"]],
+ ["Agents","Design a customer-service agent that can issue refunds.",["Bounded tools with allow-lists and schema validation","Human approval above a threshold; idempotent actions; audit log","Max steps, timeouts, cost caps; evals on task success and wrong actions"]],
+ ["Agents","How does LangGraph manage state and memory?",["Typed state passed between nodes; reducers merge updates","Checkpointers persist state per thread, enabling resume and human-in-the-loop","Short-term (thread) vs long-term (store) memory; trimming and summarising"]],
+ ["Agents","What is MCP and why does it matter?",["A standard protocol so any host can use any tool server","Host / client / server; tools, resources, prompts","Write a tool once, use it from many apps; security and auth still on you"]],
+ ["Agents","Your agent loops forever calling the same tool. What do you do?",["Max-iteration cap and loop detection","Better tool descriptions and error messages fed back to the model","Trace it, add the case to your eval set, consider a workflow instead"]],
+ ["Evals","How do you know a prompt change is safe to ship?",["A golden eval set covering normal, edge and adversarial cases","Run it in CI; compare scores against the current version","Watch online metrics and user feedback after release; roll back if they drop"]],
+ ["Evals","What are the risks of LLM-as-judge?",["Position, length and self-preference biases","Calibrate against human labels; use clear rubrics and pairwise comparisons","Use a different or stronger model as judge; spot-check regularly"]],
+ ["Evals","How do you evaluate retrieval and generation separately?",["Retrieval: recall@k, precision, MRR against labelled relevant chunks","Generation: faithfulness to context, answer relevance, correctness","Separating them tells you which half to fix"]],
+ ["Production","Your LLM feature costs too much. Cut the bill.",["Measure cost per request and per feature first","Smaller model for easy cases (routing), prompt caching, semantic caching","Trim context, shorter outputs, batch where latency allows"]],
+ ["Production","How do you reduce latency for a chat feature?",["Stream tokens; time-to-first-token matters most to users","Smaller or faster model, parallel tool calls, caching","Cut prompt size; precompute retrieval where possible"]],
+ ["Production","How do you defend against prompt injection?",["Treat retrieved and user content as data; separate it from instructions","Least-privilege tools, human approval for risky actions, output filtering","Guardrails and red-team cases in your eval set; no secrets in prompts"]],
+ ["Production","Your model provider goes down. What happens?",["Timeouts and retries with backoff","Fallback to a second provider or model behind one interface","Graceful degradation in the UI; alerting"]],
+ ["Design","Design a ChatGPT-like chat service for 1M daily users.",["Estimate QPS and tokens/day; streaming via SSE or WebSockets","Conversation store, context trimming/summarising, rate limits per user","Model gateway with routing, caching, fallbacks; observability and cost tracking"]],
+ ["Design","Keep retrieval correct as millions of documents change.",["Change data capture or event-driven re-indexing","Versioned chunks, deletes and tombstones; incremental embedding jobs on a queue","Freshness metrics and evals on recently changed docs"]],
+ ["Design","Design a semantic cache.",["Embed the query, look up near neighbours above a similarity threshold","Threshold tuning: wrong cache hits are worse than misses","TTL, per-user scoping, invalidation when sources change; Redis vector index"]],
+ ["Behavioral","Tell me about a technical decision you owned end to end.",["Context and constraints; the options you considered","Why you chose one, with data","Outcome in numbers, and what you'd do differently"]],
+ ["Behavioral","Walk me through your strongest AI project.",["Problem and user; architecture in one diagram","The hardest trade-off and how you measured it","What broke in production or evals, and how you fixed it"]],
+ ["Behavioral","Tell me about a time you were wrong.",["A real mistake, not a disguised strength","How you found out and what you did next","What changed in how you work"]]
+];
+const SK = [
+ ["Training models from scratch","Pretraining is research-lab work. Fine-tune and evaluate instead."],
+ ["Heavy math derivations","Know the intuition behind attention and gradients; skip the proofs."],
+ ["TensorFlow / deep PyTorch","Only 10–16% of AI engineer posts ask for them. HuggingFace basics are enough."],
+ ["Every agent framework","Go deep on LangGraph and plain SDKs. CrewAI and AutoGen: a weekend's awareness."],
+ ["Course hopping","Finish Donner's three tracks plus targeted add-ons. More courses won't add more confidence; projects will."],
+ ["Certificates first","Build and ship before collecting badges. Recruiters for this role click the GitHub link."],
+ ["No-code automation tools","n8n and similar are fine, but rarely what an engineering loop tests."],
+ ["Re-learning what you know","Skip the React, Docker and FastAPI parts of AI courses. Watch at 2× or jump ahead."]
+];
+
+const KEY="ai-station-v1";
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){done={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const total=S.reduce((a,s)=>a+s.t.length,0);
+const sDone=i=>S[i].t.filter((_,j)=>done[i+"-"+j]).length;
+
+const metro=document.getElementById("metro");
+metro.insertAdjacentHTML("beforeend",S.map((s,i)=>`<a class="st" id="m${i}" href="#s${i}"><i>${i+1}</i><span>${esc(s.s)}</span><small id="ms${i}"></small></a>`).join(""));
+
+const courseHTML=([k,note])=>{const c=C[k];return `<a class="course${c.mine?" mine":""}" href="${c.url}" target="_blank" rel="noopener"><b>${esc(c.t)}</b><small>${esc(c.by)}</small><em>${esc(note)}</em></a>`};
+document.getElementById("list").innerHTML=S.map((s,i)=>`
+<details class="stn" id="s${i}">
+ <summary><span class="num">${i+1}</span><div><h3>${esc(s.n)}</h3><p>${esc(s.sub)}</p></div><span class="prog" id="p${i}"></span></summary>
+ <div class="body">
+  <div><p class="why">${esc(s.why)}</p><h4>Topics</h4><ul class="tp">${s.t.map((t,j)=>`<li data-k="${i}-${j}"><label><input type="checkbox" id="c${i}-${j}" data-k="${i}-${j}"${done[i+"-"+j]?" checked":""}><span>${esc(t)}</span></label></li>`).join("")}</ul></div>
+  <div><h4>Udemy</h4>${s.c.map(courseHTML).join("")}<h4 style="margin-top:18px">You're ready when</h4><ul class="ready">${s.r.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
+ </div>
+</details>`).join("");
+
+document.getElementById("plan").innerHTML=PL.map(([k,h,p],i)=>{const c=C[k];return `<div class="step${i>=6?" opt":""}"><div><h3>${esc(h)}</h3><div class="meta"><a href="${c.url}" target="_blank" rel="noopener">${esc(c.t)}</a> · ${esc(c.by)}</div><p>${esc(p)}</p></div></div>`}).join("");
+
+document.getElementById("proj").innerHTML=P.map(p=>`<div class="pj"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.n)}</h3><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="bullet"><b>Resume line, once you've measured the blanks</b>${esc(p.b)}</div></div>`).join("");
+
+document.getElementById("wk").innerHTML=W.map(([w,h,c,st,p])=>`<div class="wr"><b>${esc(w)}</b><div class="seg ${c}">${esc(h)}</div><p>${esc(p)} Stations ${st.join(", ")}.</p></div>`).join("");
+
+const cats=["All",...new Set(Q.map(q=>q[0]))];
+let cat="All";
+const qf=document.getElementById("qf"),qs=document.getElementById("qs");
+const drawQ=()=>{
+  qf.innerHTML=cats.map(c=>`<button type="button" class="btn${c===cat?" on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  qs.innerHTML=Q.filter(q=>cat==="All"||q[0]===cat).map(q=>`<details class="q"><summary><small>${esc(q[0])}</small><span>${esc(q[1])}</span></summary><div>A strong answer covers:<ul>${q[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></details>`).join("");
+};
+qf.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;drawQ()});
+drawQ();
+
+document.getElementById("sk").innerHTML=SK.map(([b,p])=>`<div class="sk"><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join("");
+
+const update=()=>{
+  let n=0;
+  S.forEach((s,i)=>{
+    const d=sDone(i),L=s.t.length;n+=d;
+    document.getElementById("p"+i).textContent=d+" / "+L;
+    document.getElementById("ms"+i).textContent=Math.round(d/L*100)+"%";
+    document.getElementById("s"+i).classList.toggle("done",d===L);
+    const m=document.getElementById("m"+i);
+    m.classList.toggle("done",d===L);m.classList.toggle("part",d>0&&d<L);
+    m.style.setProperty("--p",Math.round(d/L*100)+"%");
+  });
+  const pct=Math.round(n/total*100);
+  document.getElementById("pct").textContent=pct+"%";
+  document.getElementById("cnt").textContent=n+" / "+total;
+  let last=-1;S.forEach((s,i)=>{if(sDone(i)===s.t.length&&last===i-1)last=i});
+  const fill=document.getElementById("fill"),st=document.getElementById("m"+Math.max(0,last));
+  fill.style.width=last<0?"0px":(st.offsetLeft+st.offsetWidth/2-30)+"px";
+};
+document.getElementById("list").addEventListener("change",e=>{
+  const k=e.target.dataset.k;if(!k)return;
+  if(e.target.checked)done[k]=1;else delete done[k];
+  save();update();applyHide();
+});
+let hide=false;
+const applyHide=()=>document.querySelectorAll("ul.tp li").forEach(li=>{li.hidden=hide&&!!done[li.dataset.k]});
+const hb=document.getElementById("hideDone");
+hb.addEventListener("click",()=>{hide=!hide;hb.classList.toggle("on",hide);hb.setAttribute("aria-pressed",hide);applyHide()});
+document.getElementById("openAll").addEventListener("click",()=>document.querySelectorAll("details.stn").forEach(d=>d.open=true));
+document.getElementById("closeAll").addEventListener("click",()=>document.querySelectorAll("details.stn").forEach(d=>d.open=false));
+const rb=document.getElementById("reset");let armed=false;
+rb.addEventListener("click",()=>{
+  if(!armed){armed=true;rb.textContent="Tap again to clear all";setTimeout(()=>{armed=false;rb.textContent="Reset progress"},3000);return}
+  done={};save();document.querySelectorAll("ul.tp input").forEach(i=>i.checked=false);armed=false;rb.textContent="Reset progress";update();applyHide();
+});
+const openHash=()=>{const m=location.hash.match(/^#s(\d+)$/);if(m){const d=document.getElementById("s"+m[1]);if(d){d.open=true;d.scrollIntoView()}}};
+addEventListener("hashchange",openHash);
+const ro=new ResizeObserver(update);ro.observe(metro);
+update();openHash();
+
+addEventListener("claude:export",e=>e.detail.setRows("#list",S.flatMap((s,i)=>s.t.map((t,j)=>({Station:(i+1)+". "+s.n,Topic:t,Done:done[i+"-"+j]?"Yes":"No"})))));
+
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
