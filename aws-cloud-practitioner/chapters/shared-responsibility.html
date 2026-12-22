@@ -1,0 +1,175 @@
+<div class="box learn">
+<p class="box-t">In this chapter you&#x27;ll learn</p>
+<ul>
+<li>Who protects what: <strong>AWS</strong> or <strong>you</strong></li>
+<li>The one phrase that answers most questions</li>
+<li>How the line moves for EC2, RDS, Lambda and S3</li>
+<li>What you're not allowed to do on AWS</li>
+</ul>
+</div>
+<p><em>Course: section 3, "Shared Responsibility Model &amp; AWS Acceptable Policy".</em></p>
+<h2 id="shared-responsibility--1-the-phrase-to-memorise">1. The phrase to memorise</h2>
+<blockquote>
+<p>AWS is responsible for security <strong>OF</strong> the cloud. You are responsible for security <strong>IN</strong> the cloud.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>AWS: security <strong>of</strong> the cloud</th>
+<th>You: security <strong>in</strong> the cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buildings, guards, power</td>
+<td>Your data</td>
+</tr>
+<tr>
+<td>Physical servers and disks</td>
+<td>Users, passwords, MFA, permissions</td>
+</tr>
+<tr>
+<td>The network cables and routers</td>
+<td>Firewall rules (security groups)</td>
+</tr>
+<tr>
+<td>The software that splits one machine into many</td>
+<td>Operating system updates <strong>on EC2</strong></td>
+</tr>
+<tr>
+<td>Destroying old disks safely</td>
+<td>Choosing to encrypt, and your app's code</td>
+</tr>
+</tbody>
+</table>
+<div class="box analogy">
+<p class="box-t">Think of it like a rented flat</p>
+<p>The owner looks after the building, lift and main gate. You lock your own door and decide who gets a key. If you leave the door open, that isn't the owner's fault.</p>
+</div>
+<h2 id="shared-responsibility--2-try-it-who-is-responsible">2. Try it: who is responsible?</h2>
+<div class="demo" data-demo="sorter"></div>
+<h2 id="shared-responsibility--3-the-line-moves">3. The line moves</h2>
+<p>The more AWS manages, the less you do. Your <strong>data</strong> and <strong>who can access it</strong> always stay with you.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>EC2</th>
+<th>RDS</th>
+<th>Lambda</th>
+<th>S3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical security</td>
+<td>AWS</td>
+<td>AWS</td>
+<td>AWS</td>
+<td>AWS</td>
+</tr>
+<tr>
+<td>Operating system patches</td>
+<td><strong>You</strong></td>
+<td>AWS</td>
+<td>AWS</td>
+<td>AWS</td>
+</tr>
+<tr>
+<td>Database software patches</td>
+<td><strong>You</strong></td>
+<td>AWS</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Your code or queries</td>
+<td><strong>You</strong></td>
+<td><strong>You</strong></td>
+<td><strong>You</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Who can access it</td>
+<td><strong>You</strong></td>
+<td><strong>You</strong></td>
+<td><strong>You</strong></td>
+<td><strong>You</strong></td>
+</tr>
+<tr>
+<td>Your data</td>
+<td><strong>You</strong></td>
+<td><strong>You</strong></td>
+<td><strong>You</strong></td>
+<td><strong>You</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="box tip">
+<p class="box-t">The exam&#x27;s favourite trap</p>
+<p>"Who patches the operating system?" depends on the service. <strong>EC2: you. RDS and Lambda: AWS.</strong> Read the service name before you answer.</p>
+</div>
+<h2 id="shared-responsibility--4-shared-controls">4. Shared controls</h2>
+<p>Some jobs belong to both sides, each for its own part:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>AWS does</th>
+<th>You do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Patch management</strong></td>
+<td>Fixes its own infrastructure</td>
+<td>Patch your guest OS and apps</td>
+</tr>
+<tr>
+<td><strong>Configuration management</strong></td>
+<td>Configures its devices</td>
+<td>Configure your OS, databases and apps</td>
+</tr>
+<tr>
+<td><strong>Awareness and training</strong></td>
+<td>Trains its staff</td>
+<td>Train your staff</td>
+</tr>
+</tbody>
+</table>
+<h2 id="shared-responsibility--5-the-acceptable-use-policy">5. The Acceptable Use Policy</h2>
+<p>You may not use AWS for illegal or harmful content, for breaking into other systems, for network abuse, or for spam.</p>
+<div class="box missing">
+<p class="box-t">A real example</p>
+<p>Many well-known "S3 leaks" were not AWS being hacked. Someone had made a bucket <strong>public</strong> by mistake. Access settings are the customer's job, so under this model the customer was responsible. AWS now blocks public access on new buckets by default.</p>
+</div>
+<div class="quiz"><p class="quiz-h">Quick quiz</p>
+<div class="q" data-correct="1"><p class="qt">Who installs operating system updates on an EC2 server?</p><div class="opts">
+<button class="opt" type="button" data-i="0">AWS</button>
+<button class="opt" type="button" data-i="1">The customer</button>
+<button class="opt" type="button" data-i="2">Nobody, it's automatic</button>
+</div><p class="exp" hidden>On EC2 the guest operating system is yours to maintain.</p></div>
+<div class="q" data-correct="0"><p class="qt">Who installs operating system updates for an Amazon RDS database?</p><div class="opts">
+<button class="opt" type="button" data-i="0">AWS</button>
+<button class="opt" type="button" data-i="1">The customer</button>
+<button class="opt" type="button" data-i="2">The database vendor</button>
+</div><p class="exp" hidden>RDS is a managed service. You still control the data and who can access it.</p></div>
+<div class="q" data-correct="2"><p class="qt">Which is always the customer's job?</p><div class="opts">
+<button class="opt" type="button" data-i="0">Replacing broken disks</button>
+<button class="opt" type="button" data-i="1">Guarding the data centre</button>
+<button class="opt" type="button" data-i="2">Deciding who can access their data</button>
+</div><p class="exp" hidden>Data and access stay with you for every service.</p></div>
+<div class="q" data-correct="1"><p class="qt">Which is a <strong>shared</strong> control?</p><div class="opts">
+<button class="opt" type="button" data-i="0">Physical security</button>
+<button class="opt" type="button" data-i="1">Patch management</button>
+<button class="opt" type="button" data-i="2">Encrypting your own files</button>
+</div><p class="exp" hidden>AWS patches the infrastructure. You patch your guest OS and apps.</p></div>
+</div>
+<div class="box remember">
+<p class="box-t">Remember</p>
+<ul>
+<li>AWS: security <strong>of</strong> the cloud. You: security <strong>in</strong> the cloud.</li>
+<li>OS patches: <strong>EC2 = you, RDS and Lambda = AWS</strong>.</li>
+<li><strong>Data and access</strong> are always yours.</li>
+</ul>
+</div>

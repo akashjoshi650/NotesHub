@@ -1,0 +1,171 @@
+<div class="box learn">
+<p class="box-t">In this chapter you&#x27;ll learn</p>
+<ul>
+<li>What a <strong>Region</strong>, an <strong>Availability Zone</strong> and an <strong>edge location</strong> are</li>
+<li>The <strong>four questions</strong> for choosing a Region</li>
+<li>Why apps run in two zones, with a live demo</li>
+<li>Which services are global and which belong to a Region</li>
+</ul>
+</div>
+<p><em>Course: section 3, "AWS Cloud Overview" and "Tour of the Console".</em></p>
+<h2 id="regions-azs--1-the-big-picture">1. The big picture</h2>
+<div class="steps" role="img" aria-label="Diagram: Region then Availability Zone then Data centre"><div class="sbox"><b>Region</b><small>A place in the world, like Mumbai</small></div><span class="sarrow" aria-hidden="true">→</span><div class="sbox"><b>Availability Zone</b><small>One or more data centres inside it</small></div><span class="sarrow" aria-hidden="true">→</span><div class="sbox"><b>Data centre</b><small>A building full of servers</small></div></div>
+<p>AWS currently lists <strong>39 Regions</strong> and <strong>124 Availability Zones</strong> (checked 22 December 2026). The numbers keep growing, so learn the idea, not the count.</p>
+<h2 id="regions-azs--2-regions">2. Regions</h2>
+<p>A <strong>Region</strong> is a physical area where AWS groups its data centres. Each has a name and a code:</p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mumbai (the one I use)</td>
+<td><code>ap-south-1</code></td>
+</tr>
+<tr>
+<td>Hyderabad</td>
+<td><code>ap-south-2</code></td>
+</tr>
+<tr>
+<td>N. Virginia</td>
+<td><code>us-east-1</code></td>
+</tr>
+<tr>
+<td>Ireland</td>
+<td><code>eu-west-1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Most services are <strong>tied to one Region</strong>. If you make a server in Mumbai and switch the console to Ireland, the list looks empty. The server is still there, in Mumbai.</p>
+<div class="box warn">
+<p class="box-t">&quot;My server has disappeared!&quot;</p>
+<p>Check the Region name at the top right of the console first. It's the most common beginner scare, and also how people forget a server that is quietly using their credits.</p>
+</div>
+<h3>How to choose a Region</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compliance</strong></td>
+<td>Some laws say data must stay in a country. Your data doesn't leave a Region unless you move it.</td>
+</tr>
+<tr>
+<td><strong>Proximity</strong></td>
+<td>Closer to users means less delay (<strong>latency</strong>)</td>
+</tr>
+<tr>
+<td><strong>Available services</strong></td>
+<td>New services don't reach every Region at once</td>
+</tr>
+<tr>
+<td><strong>Pricing</strong></td>
+<td>The same service can cost different amounts</td>
+</tr>
+</tbody>
+</table>
+<p>If a question mentions a <strong>law or data rule</strong>, compliance wins over everything else.</p>
+<h2 id="regions-azs--3-availability-zones">3. Availability Zones</h2>
+<p>An <strong>Availability Zone (AZ)</strong> is one or more separate data centres with their own power, cooling and network. Each Region has <strong>at least three</strong>. Their names add a letter to the Region: <code>ap-south-1a</code>, <code>ap-south-1b</code>, <code>ap-south-1c</code>.</p>
+<p>They are far enough apart that one disaster shouldn't hit two of them, and joined by very fast private links.</p>
+<div class="box analogy">
+<p class="box-t">Think of it like bank branches</p>
+<p>If one branch loses power, you walk to the next one, and your money is still there. The AZs are the branches. The Region is the city.</p>
+</div>
+<p>Break a zone and see what happens to the app:</p>
+<div class="demo" data-demo="azfail"></div>
+<p>Running in two or more AZs is called <strong>high availability</strong>. It's one of the most repeated ideas in the exam.</p>
+<h2 id="regions-azs--4-edge-locations">4. Edge locations</h2>
+<p>An <strong>edge location</strong> is a small AWS site close to users. It keeps copies of content (a <strong>cache</strong>) so pages load fast. <strong>Amazon CloudFront</strong>, the content delivery service, uses them. There are hundreds, far more than Regions.</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Survive one data centre failing</td>
+<td><strong>Multiple AZs</strong></td>
+</tr>
+<tr>
+<td>Survive a whole Region failing, or serve far-away users with the full app</td>
+<td><strong>Multiple Regions</strong></td>
+</tr>
+<tr>
+<td>Deliver images and videos quickly worldwide</td>
+<td><strong>Edge locations</strong> (CloudFront)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="regions-azs--5-global-or-regional">5. Global or regional?</h2>
+<table>
+<thead>
+<tr>
+<th>Global services</th>
+<th>Regional services</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IAM</strong> (users and permissions)</td>
+<td><strong>EC2</strong> (servers)</td>
+</tr>
+<tr>
+<td><strong>Route 53</strong> (DNS)</td>
+<td><strong>Lambda</strong> (code without servers)</td>
+</tr>
+<tr>
+<td><strong>CloudFront</strong> (content delivery)</td>
+<td><strong>RDS</strong> (databases)</td>
+</tr>
+<tr>
+<td><strong>AWS WAF</strong> when used with CloudFront</td>
+<td><strong>Elastic Beanstalk</strong> (app platform)</td>
+</tr>
+</tbody>
+</table>
+<p>For global services the console's Region selector shows <strong>Global</strong>.</p>
+<div class="box missing">
+<p class="box-t">Two more location words from the exam guide</p>
+<p><strong>Local Zones</strong> put some AWS services in more cities, for apps that need very low delay. <strong>Wavelength Zones</strong> put AWS inside mobile operators' 5G networks. Just match the word to its job.</p>
+</div>
+<div class="quiz"><p class="quiz-h">Quick quiz</p>
+<div class="q" data-correct="1"><p class="qt">The law says customer data must stay in one country. What decides your Region?</p><div class="opts">
+<button class="opt" type="button" data-i="0">Price</button>
+<button class="opt" type="button" data-i="1">Compliance</button>
+<button class="opt" type="button" data-i="2">Number of edge locations</button>
+</div><p class="exp" hidden>Legal rules come first. Speed and price are compared only among the Regions that are allowed.</p></div>
+<div class="q" data-correct="1"><p class="qt">What is an Availability Zone?</p><div class="opts">
+<button class="opt" type="button" data-i="0">A country where AWS sells services</button>
+<button class="opt" type="button" data-i="1">One or more separate data centres inside a Region</button>
+<button class="opt" type="button" data-i="2">A cache close to users</button>
+</div><p class="exp" hidden>A cache close to users is an edge location.</p></div>
+<div class="q" data-correct="1"><p class="qt">An app must keep working if one data centre fails. What's the simplest design?</p><div class="opts">
+<button class="opt" type="button" data-i="0">Use a bigger server</button>
+<button class="opt" type="button" data-i="1">Run it in at least two AZs</button>
+<button class="opt" type="button" data-i="2">Add an edge location</button>
+</div><p class="exp" hidden>Zones fail separately, so the copy in the other AZ keeps serving.</p></div>
+<div class="q" data-correct="2"><p class="qt">Which of these is a global service?</p><div class="opts">
+<button class="opt" type="button" data-i="0">Amazon EC2</button>
+<button class="opt" type="button" data-i="1">Amazon RDS</button>
+<button class="opt" type="button" data-i="2">AWS IAM</button>
+</div><p class="exp" hidden>Users and permissions are the same in every Region.</p></div>
+</div>
+<div class="box remember">
+<p class="box-t">Remember</p>
+<ul>
+<li><strong>Region</strong> = area. <strong>AZ</strong> = separate data centre(s) inside it. <strong>Edge</strong> = cache near users.</li>
+<li>Choose a Region by <strong>compliance, proximity, services, price</strong>.</li>
+<li>High availability = <strong>two or more AZs</strong>.</li>
+<li>Can't find a resource? Check the <strong>Region selector</strong>.</li>
+</ul>
+</div>

@@ -1,0 +1,176 @@
+{
+  "parts": [
+    {
+      "name": "Cloud basics, IAM and cost safety",
+      "color": "blue"
+    },
+    {
+      "name": "Compute, storage and databases",
+      "color": "green"
+    },
+    {
+      "name": "Deploy, connect and monitor",
+      "color": "amber"
+    },
+    {
+      "name": "Security, AI and billing",
+      "color": "red"
+    },
+    {
+      "name": "Architecture and exam",
+      "color": "purple"
+    }
+  ],
+  "stations": [
+    {
+      "id": "start-here",
+      "title": "Start Here: The Exam and the Plan",
+      "short": "Start here",
+      "part": 0
+    },
+    {
+      "id": "cloud-computing",
+      "title": "What Is Cloud Computing?",
+      "short": "Cloud computing",
+      "part": 0
+    },
+    {
+      "id": "regions-azs",
+      "title": "Regions, Availability Zones and Edge Locations",
+      "short": "Regions & AZs",
+      "part": 0
+    },
+    {
+      "id": "shared-responsibility",
+      "title": "The Shared Responsibility Model",
+      "short": "Who secures what",
+      "part": 0
+    },
+    {
+      "id": "iam",
+      "title": "IAM: Users, Groups, Policies and Roles",
+      "short": "IAM",
+      "part": 0
+    },
+    {
+      "id": "cost-safety",
+      "title": "Credits, Budgets and Staying Safe",
+      "short": "Cost safety",
+      "part": 0
+    },
+    {
+      "id": "ec2",
+      "title": "EC2: Virtual Servers",
+      "short": "EC2",
+      "part": 1
+    },
+    {
+      "id": "ec2-storage",
+      "title": "EC2 Storage: EBS, AMI, EFS and FSx",
+      "short": "EC2 storage",
+      "part": 1
+    },
+    {
+      "id": "elb-asg",
+      "title": "Load Balancers and Auto Scaling",
+      "short": "ELB & ASG",
+      "part": 1
+    },
+    {
+      "id": "s3",
+      "title": "Amazon S3",
+      "short": "S3",
+      "part": 1
+    },
+    {
+      "id": "databases",
+      "title": "Databases and Analytics",
+      "short": "Databases",
+      "part": 1
+    },
+    {
+      "id": "other-compute",
+      "title": "Containers, Lambda, Batch and Lightsail",
+      "short": "Lambda & ECS",
+      "part": 1
+    },
+    {
+      "id": "deployments",
+      "title": "CloudFormation, CDK, Beanstalk and Systems Manager",
+      "short": "Deployments",
+      "part": 2
+    },
+    {
+      "id": "global-apps",
+      "title": "Route 53, CloudFront and Global Apps",
+      "short": "Global apps",
+      "part": 2
+    },
+    {
+      "id": "integrations",
+      "title": "SQS, SNS, Kinesis and EventBridge",
+      "short": "Integrations",
+      "part": 2
+    },
+    {
+      "id": "monitoring",
+      "title": "CloudWatch, CloudTrail and Health",
+      "short": "Monitoring",
+      "part": 2
+    },
+    {
+      "id": "vpc",
+      "title": "VPC and Networking",
+      "short": "VPC",
+      "part": 2
+    },
+    {
+      "id": "security",
+      "title": "Security and Compliance Services",
+      "short": "Security",
+      "part": 3
+    },
+    {
+      "id": "machine-learning",
+      "title": "AI and Machine Learning Services",
+      "short": "AI & ML",
+      "part": 3
+    },
+    {
+      "id": "billing-support",
+      "title": "Organizations, Pricing and Support Plans",
+      "short": "Billing & support",
+      "part": 3
+    },
+    {
+      "id": "advanced-identity",
+      "title": "STS, Cognito and Identity Center",
+      "short": "Identity",
+      "part": 3
+    },
+    {
+      "id": "other-services",
+      "title": "Other Services Worth Knowing",
+      "short": "Other services",
+      "part": 3
+    },
+    {
+      "id": "architecting",
+      "title": "Well-Architected Framework and Migration",
+      "short": "Architecture",
+      "part": 4
+    },
+    {
+      "id": "lookalikes",
+      "title": "Services That Look Alike",
+      "short": "Look-alikes",
+      "part": 4
+    },
+    {
+      "id": "mock-exam",
+      "title": "Mock Questions and Exam Day",
+      "short": "Mock exam",
+      "part": 4
+    }
+  ]
+}

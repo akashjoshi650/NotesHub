@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWS Cloud Practitioner, Station by Station</title>
+<meta name="description" content="Beginner-friendly AWS Certified Cloud Practitioner (CLF-C02) notes that grow as I learn, with live demos and exam-style quizzes.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AWS Stations">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="code.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" type="button" aria-controls="side" aria-expanded="false" hidden>Chapters</button>
+  <a class="brand" href="#" id="brand"><svg class="mark" viewBox="0 0 88 48" aria-hidden="true"><path d="M28 33 A10 10 0 0 1 27 13 A16 16 0 0 1 57 10 A11.5 11.5 0 0 1 60 33 Z" fill="#0a5cff"/><path d="M37 21 l5 5 l10 -10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 45 H86" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="45" r="3" fill="#ffb400"/><circle cx="72" cy="45" r="3" fill="#00a05a"/></svg><span>AWS Cloud Practitioner, Station by Station</span></a>
+  <button class="install" id="installBtn" type="button" hidden>Install app</button>
+  <div class="search">
+    <label for="q" class="sr" style="position:absolute;left:-9999px">Search the notes</label>
+    <input id="q" type="search" placeholder="Search: IAM, Region, root user…" autocomplete="off">
+    <div class="results" id="results" hidden></div>
+  </div>
+</header>
+<main id="app"><p class="loading band">Loading the map…</p></main>
+<script src="demos.js"></script>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>

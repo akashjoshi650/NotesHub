@@ -1,0 +1,130 @@
+<div class="box learn">
+<p class="box-t">In this chapter you&#x27;ll learn</p>
+<ul>
+<li>What the <strong>CLF-C02</strong> exam asks, and how it is scored</li>
+<li>How this map follows the Udemy course</li>
+<li>Which topics carry the most marks</li>
+<li>A simple way to study each station</li>
+</ul>
+</div>
+<p>These are my notes for Stéphane Maarek's <strong>Ultimate AWS Certified Cloud Practitioner</strong> course. No cloud experience is needed. Every idea is explained in plain words first, then in the words the exam uses.</p>
+<h2 id="start-here--what-this-certificate-is">What this certificate is</h2>
+<p><strong>AWS Certified Cloud Practitioner</strong> is the entry-level AWS certificate. It checks that you know what the main services are <strong>for</strong>, how security and billing work, and why companies use the cloud. You don't write code or build anything in the exam.</p>
+<div class="box analogy">
+<p class="box-t">Think of it like learning a hardware shop</p>
+<p>You don't have to build the house yet. You need to know which tool does which job, what it costs, and who is responsible if something breaks.</p>
+</div>
+<h2 id="start-here--the-exam-in-one-table">The exam in one table</h2>
+<table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td><strong>CLF-C02</strong></td>
+</tr>
+<tr>
+<td>Questions</td>
+<td>65: <strong>50 count</strong>, 15 are unscored trials (you can't tell which)</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>90 minutes</td>
+</tr>
+<tr>
+<td>Pass mark</td>
+<td><strong>700</strong> on a scale of 100 to 1,000</td>
+</tr>
+<tr>
+<td>Question types</td>
+<td>One right answer out of four, or two or more right answers out of five or more</td>
+</tr>
+<tr>
+<td>Wrong answers</td>
+<td><strong>No penalty</strong>, so never leave a blank</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>100 USD</td>
+</tr>
+</tbody>
+</table>
+<p>You don't need to pass each topic separately. Only the total score matters.</p>
+<h2 id="start-here--where-the-marks-are">Where the marks are</h2>
+<div class="demo" data-demo="domains"></div>
+<p><strong>Technology</strong> and <strong>Security</strong> together are 64% of the scored marks. Billing is only 12%, but its questions are mostly plain facts, so they are easy marks.</p>
+<h2 id="start-here--how-the-map-follows-the-course">How the map follows the course</h2>
+<table>
+<thead>
+<tr>
+<th>Line on the map</th>
+<th>Course sections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloud basics, IAM and cost safety</td>
+<td>What is Cloud Computing, IAM, the budget lecture</td>
+</tr>
+<tr>
+<td>Compute, storage and databases</td>
+<td>EC2, EC2 storage, ELB &amp; ASG, S3, databases, other compute</td>
+</tr>
+<tr>
+<td>Deploy, connect and monitor</td>
+<td>Deployments, global apps, integrations, monitoring, VPC</td>
+</tr>
+<tr>
+<td>Security, AI and billing</td>
+<td>Security, machine learning, billing and support, identity</td>
+</tr>
+<tr>
+<td>Architecture and exam</td>
+<td>Well-Architected, look-alike services, practice</td>
+</tr>
+</tbody>
+</table>
+<h2 id="start-here--how-to-study-one-station">How to study one station</h2>
+<ol>
+<li>Watch the course section at normal speed.</li>
+<li>Read the station and try the live demo.</li>
+<li>Do the hands-on in your own AWS account, then <strong>delete what you made</strong>.</li>
+<li>Answer the quiz without looking. Read the explanation even when you're right.</li>
+</ol>
+<div class="box tip">
+<p class="box-t">Learn services as one-line jobs</p>
+<p>Most questions describe a need and ask for a service. Learn each one as a sentence: "S3 stores files", "RDS runs SQL databases", "Lambda runs code without servers".</p>
+</div>
+<div class="box missing">
+<p class="box-t">Why this helps an AI engineer</p>
+<p>AI apps run on the same parts: <strong>IAM roles</strong> let your code call a model without a stored key, <strong>S3</strong> holds documents for RAG, <strong>Lambda</strong> or <strong>ECS</strong> runs your FastAPI backend, and <strong>Amazon Bedrock</strong> gives you the models. This course is the vocabulary for all of it.</p>
+</div>
+<div class="quiz"><p class="quiz-h">Quick quiz</p>
+<div class="q" data-correct="1"><p class="qt">How many of the 65 questions count towards your score?</p><div class="opts">
+<button class="opt" type="button" data-i="0">All 65</button>
+<button class="opt" type="button" data-i="1">50</button>
+<button class="opt" type="button" data-i="2">60</button>
+</div><p class="exp" hidden>15 are unscored trial questions. You can't tell which ones, so treat every question as real.</p></div>
+<div class="q" data-correct="1"><p class="qt">You have no idea about a question and time is nearly over. What should you do?</p><div class="opts">
+<button class="opt" type="button" data-i="0">Leave it blank to avoid losing marks</button>
+<button class="opt" type="button" data-i="1">Guess, because there is no penalty</button>
+<button class="opt" type="button" data-i="2">Pick two answers to be safe</button>
+</div><p class="exp" hidden>A blank counts as wrong, and a wrong guess costs nothing extra.</p></div>
+<div class="q" data-correct="2"><p class="qt">Which domain has the biggest share of the scored marks?</p><div class="opts">
+<button class="opt" type="button" data-i="0">Billing, Pricing, and Support</button>
+<button class="opt" type="button" data-i="1">Cloud Concepts</button>
+<button class="opt" type="button" data-i="2">Cloud Technology and Services</button>
+</div><p class="exp" hidden>It is 34%. Security and Compliance is next with 30%.</p></div>
+</div>
+<div class="box remember">
+<p class="box-t">Remember</p>
+<ul>
+<li>65 questions, 90 minutes, <strong>700 to pass</strong>, no penalty for guessing.</li>
+<li><strong>Technology 34%, Security 30%, Concepts 24%, Billing 12%.</strong></li>
+<li>Learn each service as a one-line job.</li>
+</ul>
+</div>

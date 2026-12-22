@@ -1,0 +1,153 @@
+<div class="box learn">
+<p class="box-t">In this chapter you&#x27;ll learn</p>
+<ul>
+<li>How my <strong>Free plan</strong> and credits work</li>
+<li>How to make a <strong>10 USD budget alert</strong> that really fires</li>
+<li>Which resources quietly eat credits</li>
+<li>A two-minute clean-up routine</li>
+</ul>
+</div>
+<p><em>Course: section 5, the "AWS Budget Setup" lecture, updated for the current Free plan.</em></p>
+<h2 id="cost-safety--1-free-plan-or-paid-plan">1. Free plan or Paid plan</h2>
+<p>New accounts get <strong>100 USD in credits</strong> and can earn up to 100 USD more by completing activities in the console.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Free plan</th>
+<th>Paid plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can you be charged?</td>
+<td><strong>No</strong>, unless you upgrade</td>
+<td>Yes, after credits run out</td>
+</tr>
+<tr>
+<td>Ends</td>
+<td>After 6 months, or when credits run out</td>
+<td>Doesn't end</td>
+</tr>
+<tr>
+<td>What happens then</td>
+<td><strong>The account closes</strong></td>
+<td>You pay normal prices</td>
+</tr>
+</tbody>
+</table>
+<p>So on the Free plan the risk isn't a bill. It's <strong>losing the account</strong> because a forgotten server used up the credits.</p>
+<div class="box warn">
+<p class="box-t">Older videos say &quot;12 months free&quot;</p>
+<p>Accounts created from <strong>15 July 2025</strong> use the credit system above. The 12-month free tier shown in older videos is for accounts opened before that date.</p>
+</div>
+<h2 id="cost-safety--2-how-long-will-the-credits-last">2. How long will the credits last?</h2>
+<p>Type an hourly price and see. The default price is only an example; look up real ones in the <strong>AWS Pricing Calculator</strong>.</p>
+<div class="demo" data-demo="burn"></div>
+<h2 id="cost-safety--3-make-a-10-usd-alert">3. Make a 10 USD alert</h2>
+<p>A budget <strong>tells</strong> you. It does <strong>not</strong> stop your services.</p>
+<ol>
+<li>Search for <strong>Budgets</strong> in the console and choose <strong>Create budget</strong>.</li>
+<li>Choose <strong>Customize (advanced)</strong>, then <strong>Cost budget</strong>.</li>
+<li>Period <strong>Monthly</strong>, amount <strong>10</strong> USD.</li>
+<li>Set the metric to <strong>Unblended costs</strong> and add a filter: <strong>Charge type</strong>, exclude <strong>Credit</strong>.</li>
+<li>Add alerts at 50% and 100% of actual cost, with your email.</li>
+</ol>
+<div class="box key">
+<p class="box-t">Why step 4 matters</p>
+<p>Budgets count your cost <strong>after</strong> credits by default. Credits bring that to 0 USD, so a normal budget stays silent while your credits disappear. Excluding credits makes it watch what you really use.</p>
+</div>
+<p>Budget data refreshes only a few times a day, so an alert can arrive hours late. Look at <strong>Credits remaining</strong> on the console home page too.</p>
+<h2 id="cost-safety--4-things-that-keep-costing">4. Things that keep costing</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Why it surprises people</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EC2 instance</strong></td>
+<td>Costs while it runs, even if nobody uses it</td>
+</tr>
+<tr>
+<td><strong>EBS volume</strong></td>
+<td>The disk still costs after you <em>stop</em> the server</td>
+</tr>
+<tr>
+<td><strong>RDS database</strong></td>
+<td>Runs all day, and a stopped one starts again after seven days</td>
+</tr>
+<tr>
+<td><strong>NAT gateway</strong></td>
+<td>Charged by the hour plus data</td>
+</tr>
+<tr>
+<td><strong>Load balancer</strong></td>
+<td>Charged by the hour, even with no visitors</td>
+</tr>
+<tr>
+<td><strong>Public IPv4 address</strong></td>
+<td>Charged by the hour</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stop</strong> pauses a server but keeps its disk. <strong>Terminate</strong> deletes the server for good.</p>
+<h2 id="cost-safety--5-clean-up-after-every-hands-on">5. Clean-up after every hands-on</h2>
+<ol>
+<li><strong>Terminate</strong> EC2 instances and delete leftover volumes.</li>
+<li>Delete load balancers, NAT gateways and databases.</li>
+<li>Release any Elastic IP addresses.</li>
+<li>Check <strong>every Region</strong> you used.</li>
+<li>Look at the credits again the next day.</li>
+</ol>
+<h2 id="cost-safety--6-cost-tools-for-the-exam">6. Cost tools for the exam</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>One-line job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AWS Pricing Calculator</strong></td>
+<td>Estimate a cost <strong>before</strong> you build</td>
+</tr>
+<tr>
+<td><strong>AWS Budgets</strong></td>
+<td><strong>Alert</strong> me when cost or usage passes a limit</td>
+</tr>
+<tr>
+<td><strong>AWS Cost Explorer</strong></td>
+<td>Show charts of <strong>past</strong> cost and a forecast</td>
+</tr>
+</tbody>
+</table>
+<div class="quiz"><p class="quiz-h">Quick quiz</p>
+<div class="q" data-correct="1"><p class="qt">What does an AWS budget do when you pass the limit?</p><div class="opts">
+<button class="opt" type="button" data-i="0">It switches off your servers</button>
+<button class="opt" type="button" data-i="1">It sends you an alert</button>
+<button class="opt" type="button" data-i="2">It closes your account</button>
+</div><p class="exp" hidden>A budget is an alarm. You can add budget actions, but the standard alert doesn't stop anything.</p></div>
+<div class="q" data-correct="0"><p class="qt">You want to estimate the cost of a design before building it. Which tool?</p><div class="opts">
+<button class="opt" type="button" data-i="0">AWS Pricing Calculator</button>
+<button class="opt" type="button" data-i="1">AWS Cost Explorer</button>
+<button class="opt" type="button" data-i="2">AWS Budgets</button>
+</div><p class="exp" hidden>Cost Explorer looks at money already spent. The calculator is for plans.</p></div>
+<div class="q" data-correct="1"><p class="qt">You stopped an EC2 server but still see a small cost. What is the likely reason?</p><div class="opts">
+<button class="opt" type="button" data-i="0">AWS made a mistake</button>
+<button class="opt" type="button" data-i="1">Its EBS disk still exists</button>
+<button class="opt" type="button" data-i="2">Stopped servers cost the same as running ones</button>
+</div><p class="exp" hidden>Stopping ends the compute charge. The disk is still stored, so it still costs.</p></div>
+</div>
+<div class="box remember">
+<p class="box-t">Remember</p>
+<ul>
+<li>Free plan: <strong>no bill unless you upgrade</strong>, but the account closes when credits run out.</li>
+<li>A budget <strong>alerts</strong>, it doesn't stop anything.</li>
+<li>On credits, <strong>exclude credits</strong> in the budget or it stays silent.</li>
+<li>Clean up after every hands-on, in <strong>every Region</strong>.</li>
+</ul>
+</div>

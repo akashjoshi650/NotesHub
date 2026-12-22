@@ -1,0 +1,289 @@
+<div class="box learn">
+<p class="box-t">In this chapter you&#x27;ll learn</p>
+<ul>
+<li>Why you should almost never use the <strong>root user</strong></li>
+<li>Users, groups, policies and roles, in plain words</li>
+<li>How AWS decides <strong>allow or deny</strong>, with a live demo</li>
+<li>MFA, access keys and safer ways to use the CLI</li>
+<li>The two IAM security reports</li>
+</ul>
+</div>
+<p><em>Course: section 4, "IAM - Identity and Access Management".</em></p>
+<h2 id="iam--1-what-iam-does">1. What IAM does</h2>
+<p><strong>IAM</strong> (Identity and Access Management) decides <strong>who</strong> can do <strong>what</strong> in your AWS account. It's a <strong>global</strong> service, and it's <strong>free</strong>.</p>
+<div class="box analogy">
+<p class="box-t">Think of it like an office building</p>
+<p><strong>Users</strong> are people with ID cards. <strong>Groups</strong> are departments. <strong>Policies</strong> are the list of rooms a card opens. <strong>Roles</strong> are visitor badges: you wear one for a short time, then give it back.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Root user</strong></td>
+<td>The account owner, with full power over everything</td>
+</tr>
+<tr>
+<td><strong>User</strong></td>
+<td>One person or program with long-term credentials</td>
+</tr>
+<tr>
+<td><strong>Group</strong></td>
+<td>A set of users who get the same permissions</td>
+</tr>
+<tr>
+<td><strong>Policy</strong></td>
+<td>A JSON document listing what is allowed or denied</td>
+</tr>
+<tr>
+<td><strong>Role</strong></td>
+<td>Temporary permissions that a service, app or person can take on</td>
+</tr>
+</tbody>
+</table>
+<h2 id="iam--2-the-root-user">2. The root user</h2>
+<p>Root is the identity you sign up with. It can do anything, including closing the account. Lock it away:</p>
+<ol>
+<li>Turn on <strong>MFA</strong>.</li>
+<li>Never create access keys for it.</li>
+<li>Use it only for the few jobs that need it, such as closing the account or changing some account settings.</li>
+<li>Use a separate admin identity for daily work.</li>
+</ol>
+<div class="box missing">
+<p class="box-t">My account looks different from the videos</p>
+<p>I signed up through the <strong>new AWS experience</strong>, which has a "project" and a social sign-in. The course shows the classic sign-up with a root email and password, so some screens won't match. The IAM ideas and the exam answers are the same.</p>
+</div>
+<h2 id="iam--3-users-and-groups">3. Users and groups</h2>
+<ul>
+<li>A group contains <strong>only users</strong>. You can't put a group inside a group.</li>
+<li>A user can be in <strong>several groups</strong>, or in none.</li>
+<li>Give permissions to <strong>groups</strong>, not to people one by one.</li>
+</ul>
+<p>Example: Asha joins the Developers group and gets its permissions. When she changes team, you move her, and nothing else needs editing.</p>
+<h2 id="iam--4-policies">4. Policies</h2>
+<p>A new user can do <strong>nothing</strong>. Policies add permissions. This one lets someone read files from one bucket:</p>
+<div class="hl"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2012-10-17&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Statement&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ReadMyNotes&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;s3:GetObject&quot;</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arn:aws:s3:::my-notes-bucket/*&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Version</code></td>
+<td>The policy language version. Keep <code>2012-10-17</code>; it isn't a date you update.</td>
+</tr>
+<tr>
+<td><code>Sid</code></td>
+<td>An optional label</td>
+</tr>
+<tr>
+<td><code>Effect</code></td>
+<td><code>Allow</code> or <code>Deny</code></td>
+</tr>
+<tr>
+<td><code>Action</code></td>
+<td>What can be done, as <code>service:operation</code></td>
+</tr>
+<tr>
+<td><code>Resource</code></td>
+<td>Which thing it applies to, written as an <strong>ARN</strong> (its full AWS address)</td>
+</tr>
+<tr>
+<td><code>Principal</code></td>
+<td><strong>Who</strong> it applies to. Used in policies attached to a resource, such as a bucket policy.</td>
+</tr>
+<tr>
+<td><code>Condition</code></td>
+<td>Optional extra rules, such as "only with MFA"</td>
+</tr>
+</tbody>
+</table>
+<h3>How AWS decides</h3>
+<ol>
+<li>Everything starts as <strong>denied</strong>.</li>
+<li>An <strong>Allow</strong> opens it.</li>
+<li>An explicit <strong>Deny</strong> always wins, whatever else is allowed.</li>
+</ol>
+<div class="demo" data-demo="iamsim"></div>
+<div class="box key">
+<p class="box-t">Least privilege</p>
+<p>Give only the permissions needed for the job, and nothing more. If an exam answer says "least privilege", look at it carefully: it's often right.</p>
+</div>
+<h2 id="iam--5-passwords-and-mfa">5. Passwords and MFA</h2>
+<p>A <strong>password policy</strong> can set a minimum length, require certain characters, make passwords expire and stop reuse.</p>
+<p><strong>MFA</strong> (multi-factor authentication) = something you <strong>know</strong> (password) + something you <strong>have</strong> (a device). A stolen password alone is then not enough.</p>
+<table>
+<thead>
+<tr>
+<th>MFA type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Passkey or security key</strong></td>
+<td>Fingerprint on your laptop, or a YubiKey</td>
+</tr>
+<tr>
+<td><strong>Virtual authenticator app</strong></td>
+<td>Google Authenticator, Authy</td>
+</tr>
+<tr>
+<td><strong>Hardware token</strong></td>
+<td>A small device that shows a code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="iam--6-three-ways-to-use-aws">6. Three ways to use AWS</h2>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>What it is</th>
+<th>Signs in with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Management Console</strong></td>
+<td>The website</td>
+<td>Password + MFA</td>
+</tr>
+<tr>
+<td><strong>CLI</strong></td>
+<td>Commands in your terminal</td>
+<td>Access keys or a browser sign-in</td>
+</tr>
+<tr>
+<td><strong>SDK</strong></td>
+<td>AWS from your code, such as <code>boto3</code> in Python</td>
+<td>Access keys or, better, a role</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CloudShell</strong> is a terminal inside the console with the CLI already installed and signed in.</p>
+<p>An <strong>access key</strong> has two parts: an Access Key <strong>ID</strong> (like a username) and a <strong>Secret</strong> Access Key (like a password). The secret is shown only once.</p>
+<div class="box warn">
+<p class="box-t">Access keys leak</p>
+<p>Never put keys in code, GitHub, screenshots or videos. Bots search public code for them, and a stolen key can run up a big bill. If one leaks, deactivate it at once.</p>
+</div>
+<div class="box missing">
+<p class="box-t">You may not need access keys at all</p>
+<p>The course creates access keys for the CLI. The newer CLI can sign in through the browser instead and gives you <strong>temporary</strong> credentials:</p>
+<div class="hl"><pre><span></span><code>aws<span class="w"> </span>login<span class="w"> </span>--profile<span class="w"> </span>my-aws
+aws<span class="w"> </span>sts<span class="w"> </span>get-caller-identity<span class="w"> </span>--profile<span class="w"> </span>my-aws
+</code></pre></div>
+
+<p>The second command shows who you are signed in as. It's the best first check when something says "access denied".</p>
+</div>
+<h2 id="iam--7-roles">7. Roles</h2>
+<p>A <strong>role</strong> gives <strong>temporary</strong> permissions, with no password or stored key. AWS services use roles to act for you.</p>
+<p>Example: a FastAPI app on EC2 needs to read S3. Don't copy keys onto the server. Attach a role to the server, and <code>boto3</code> finds the temporary credentials by itself.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A program on EC2 or Lambda needs AWS access</td>
+<td><strong>Role</strong></td>
+</tr>
+<tr>
+<td>Someone from another AWS account needs access</td>
+<td><strong>Role</strong></td>
+</tr>
+<tr>
+<td>Many employees need access to several accounts</td>
+<td><strong>IAM Identity Center</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="iam--8-checking-your-security">8. Checking your security</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Level</th>
+<th>Tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Credentials report</strong></td>
+<td>Whole account</td>
+<td>Every user, and the state of their password, keys and MFA</td>
+</tr>
+<tr>
+<td><strong>Last accessed information</strong> (the course calls it Access Advisor)</td>
+<td>One user, group or role</td>
+<td>Which services were used and when, so you can remove unused permissions</td>
+</tr>
+</tbody>
+</table>
+<div class="box try">
+<p class="box-t">In your own account</p>
+<ol>
+<li>Turn on MFA for your sign-in.</li>
+<li>Open <strong>CloudShell</strong> and run <code>aws sts get-caller-identity</code>.</li>
+<li>In IAM, open a policy called <code>AmazonS3ReadOnlyAccess</code> and read its JSON. Find the <code>Effect</code>, <code>Action</code> and <code>Resource</code>.</li>
+</ol>
+</div>
+<div class="quiz"><p class="quiz-h">Quick quiz</p>
+<div class="q" data-correct="1"><p class="qt">One policy allows deleting files. Another policy on the same user denies it. What happens?</p><div class="opts">
+<button class="opt" type="button" data-i="0">It's allowed, because an allow exists</button>
+<button class="opt" type="button" data-i="1">It's denied</button>
+<button class="opt" type="button" data-i="2">The newer policy wins</button>
+</div><p class="exp" hidden>An explicit deny always beats an allow.</p></div>
+<div class="q" data-correct="2"><p class="qt">An app on an EC2 server must read from S3. What's the safest way?</p><div class="opts">
+<button class="opt" type="button" data-i="0">Save access keys in the app's config file</button>
+<button class="opt" type="button" data-i="1">Use the root user's keys</button>
+<button class="opt" type="button" data-i="2">Attach an IAM role to the server</button>
+</div><p class="exp" hidden>A role gives temporary credentials, so there's no stored key to leak.</p></div>
+<div class="q" data-correct="1"><p class="qt">Which statement about groups is true?</p><div class="opts">
+<button class="opt" type="button" data-i="0">A group can contain other groups</button>
+<button class="opt" type="button" data-i="1">A user can belong to several groups</button>
+<button class="opt" type="button" data-i="2">Every user must be in a group</button>
+</div><p class="exp" hidden>Groups hold only users, and joining one is optional.</p></div>
+<div class="q" data-correct="0"><p class="qt">You want a list of all users and whether each has MFA. Which tool?</p><div class="opts">
+<button class="opt" type="button" data-i="0">Credentials report</button>
+<button class="opt" type="button" data-i="1">Last accessed information</button>
+<button class="opt" type="button" data-i="2">CloudShell</button>
+</div><p class="exp" hidden>The credentials report covers the whole account. Last accessed information shows which services were used.</p></div>
+<div class="q" data-correct="2"><p class="qt">What should you do with the root user?</p><div class="opts">
+<button class="opt" type="button" data-i="0">Use it every day because it always works</button>
+<button class="opt" type="button" data-i="1">Share it with the team</button>
+<button class="opt" type="button" data-i="2">Turn on MFA and use it only when needed</button>
+</div><p class="exp" hidden>Root has full power and can't be limited like a normal user.</p></div>
+</div>
+<div class="box remember">
+<p class="box-t">Remember</p>
+<ul>
+<li><strong>Default deny → allow → explicit deny wins.</strong></li>
+<li>Permissions go to <strong>groups</strong>. Apps and services use <strong>roles</strong>.</li>
+<li>Root: <strong>MFA on, no access keys, rarely used</strong>.</li>
+<li><strong>Credentials report</strong> = account. <strong>Last accessed</strong> = one user, group or role.</li>
+<li>IAM is <strong>global</strong> and <strong>free</strong>.</li>
+</ul>
+</div>
